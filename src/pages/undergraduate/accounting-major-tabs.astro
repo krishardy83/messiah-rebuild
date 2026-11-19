@@ -47,30 +47,40 @@ const coursePlan = [
   },
 ];
 
-const careers = [
-  "Staff accountant",
-  "Audit staff",
-  "Senior accountant",
-  "Audit assistant",
-  "Fraud examiner",
-  "Certified public accountant",
-  "Tax preparer",
-  "Billing support",
-  "Accounts receivable associate",
-  "Credit analyst",
+const alumniJobs = [
+  { title: "Accountant", employer: "DunlapSLK" },
+  { title: "Accountant", employer: "Wagner Dreese Elsasser & Associates P.C." },
+  { title: "Accounting Tax Associate", employer: "RKL LLP" },
+  { title: "Accounts Receivable Associate", employer: "Martin's Famous Pastry Shoppe" },
+  { title: "Associate", employer: "RKL LLP" },
+  { title: "Associate Accountant", employer: "Selective Insurance" },
+  { title: "Assurance and Tax Associate", employer: "Trout CPA" },
+  { title: "Assurance Associate", employer: "Trout CPA" },
+  { title: "Assurance Staff Accountant", employer: "McKonly & Asbury" },
 ];
-const employers = [
-  "McKonley & Asbusy",
-  "Ernst & Young",
-  "Deloitte",
-  "Reinsel Kuntz Lesher",
-  "LLP",
-  "Mitchell Emert & Hill",
-  "Petway Mills & Pearson",
-  "Arther F. Bell",
-  "Jr. & Associates",
-  "ParenteBeard",
-  "Gannett Fleming",
+
+const featuredAlumni = [
+  {
+    name: "Eric Wenger",
+    classYear: "1999",
+    title: "CPA / Partner, Tax Services Group",
+    employer: "RKL LLP",
+    image: "https://www.messiah.edu/alumni_directory/_images/dr._eric_eshbach.jpg",
+  },
+  {
+    name: "Lindsay Young",
+    classYear: "2003",
+    title: "Manager",
+    employer: "McKonly & Asbury, LLP",
+    image: "https://www.messiah.edu/alumni_directory/_images/lindsay_young_1.jpg",
+  },
+  {
+    name: "Luke Gibson Hernley",
+    classYear: "2017",
+    title: "Controller / CPA",
+    employer: "Rwanda Trading Company",
+    image: "https://www.messiah.edu/alumni_directory/_images/luke_hernley.jpg",
+  },
 ];
 
 const distinctives = [
@@ -440,9 +450,7 @@ const relatedPrograms = [
               {
                 coursePlan.map((year) => (
                   <article class="border border-slate-400 border-t-4 border-t-[#f2bd55] bg-white p-6">
-                    <h4 class="font-title text-2xl font-bold text-primary-950">
-                      {year.title}
-                    </h4>
+                    <h4 class="font-title text-2xl font-bold text-primary-950">{year.title}</h4>
                     <ul class="mt-5 space-y-3 text-sm text-slate-600">
                       {year.courses.map((course) => {
                         const [code, title] = course.split(" · ");
@@ -511,7 +519,7 @@ const relatedPrograms = [
             x-transition.opacity
             data-count-up-section
           >
-            <div class="grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
+            <div class="grid gap-12 lg:grid-cols-2 lg:gap-20">
               <div>
                 <p class="text-xs font-extrabold uppercase tracking-[.18em] text-primary-700">
                   Alumni outcomes
@@ -531,6 +539,81 @@ const relatedPrograms = [
                 >
                   Meet our alumni <span class="ml-3" aria-hidden="true">→</span>
                 </a>
+                <section
+                  class="mt-5 max-w-lg border border-slate-300 bg-slate-50 p-5"
+                  aria-label="Featured accounting alumni"
+                  aria-roledescription="carousel"
+                  x-data={`{
+                    active: 0,
+                    count: ${featuredAlumni.length},
+                    previous() { this.active = (this.active - 1 + this.count) % this.count },
+                    next() { this.active = (this.active + 1) % this.count }
+                  }`}
+                  @keydown.left.prevent="previous()"
+                  @keydown.right.prevent="next()"
+                >
+                  <div class="flex items-center gap-5">
+                    <div class="min-w-0 flex-1" aria-live="polite">
+                      {
+                        featuredAlumni.map((alumnus, index) => (
+                          <article
+                            class="flex items-center gap-5"
+                            x-show={`active === ${index}`}
+                            x-cloak={index > 0 ? true : undefined}
+                            role="group"
+                            aria-roledescription="slide"
+                            aria-label={`${index + 1} of ${featuredAlumni.length}`}
+                          >
+                            <img
+                              src={alumnus.image}
+                              alt={`Portrait of ${alumnus.name}`}
+                              class="size-20 shrink-0 rounded-full object-cover"
+                              width="80"
+                              height="80"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                            <div class="min-w-0">
+                              <h4 class="font-title text-2xl font-bold leading-tight text-primary-950">
+                                {alumnus.name}{" "}
+                                <span class="text-primary-700">’{alumnus.classYear.slice(-2)}</span>
+                              </h4>
+                              <p class="mt-1 text-base leading-snug text-slate-700">
+                                <strong>{alumnus.title}</strong>
+                                <span class="block text-slate-600">{alumnus.employer}</span>
+                              </p>
+                            </div>
+                          </article>
+                        ))
+                      }
+                    </div>
+                    {
+                      featuredAlumni.length > 1 && (
+                        <button
+                          type="button"
+                          class="inline-flex size-11 shrink-0 items-center justify-center border border-primary-900 text-primary-900 transition hover:bg-primary-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary-400 focus-visible:ring-offset-2"
+                          @click="next()"
+                          aria-label="Next featured alumnus"
+                        >
+                          <svg
+                            class="size-5"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            aria-hidden="true"
+                          >
+                            <path
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="m9 18 6-6-6-6"
+                            />
+                          </svg>
+                        </button>
+                      )
+                    }
+                  </div>
+                </section>
                 <strong
                   class="mt-9 block font-title text-8xl tabular-nums text-[#bd7d0d] md:text-9xl"
                   aria-label="98 percent"
@@ -542,38 +625,68 @@ const relatedPrograms = [
                 >
                 <small class="mt-2 block text-slate-500">Class of 2025 respondents</small>
               </div>
-              <div class="grid self-start gap-5 sm:grid-cols-2">
+              <div class="self-start">
                 <article class="border border-slate-400 bg-white p-7">
-                  <h4 class="font-title text-2xl font-bold text-primary-950">
-                    What graduates do
-                  </h4><ul class="mt-5 space-y-3 text-slate-600">
+                  <h4 class="font-title text-3xl font-bold text-primary-950">What they do</h4>
+                  <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                    The information below was collected through the{" "}
+                    <a
+                      href="https://www.messiah.edu/career/life-after-messiah/career-outcomes"
+                      class="font-semibold text-primary-800 underline underline-offset-4 transition-colors hover:text-tertiary-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary-400 focus-visible:ring-offset-2"
+                    >
+                      First Destination Survey
+                    </a>.
+                  </p>
+                  <ul class="mt-5">
                     {
-                      careers.map((item) => (
-                        <li class="flex gap-3">
-                          <span class="text-[#bd7d0d]" aria-hidden="true">
-                            ✓
-                          </span>
-                          {item}
+                      alumniJobs.slice(0, 5).map((job) => (
+                        <li class="border-b border-slate-200 py-4 first:pt-0">
+                          <strong class="block text-lg text-primary-950">{job.title}</strong>
+                          <span class="mt-1 block text-slate-600">{job.employer}</span>
                         </li>
                       ))
                     }
                   </ul>
-                </article>
-                <article class="border border-slate-400 bg-white p-7">
-                  <h4 class="font-title text-2xl font-bold text-primary-950">
-                    Where graduates work
-                  </h4><ul class="mt-5 space-y-3 text-slate-600">
-                    {
-                      employers.map((item) => (
-                        <li class="flex gap-3">
-                          <span class="text-[#bd7d0d]" aria-hidden="true">
-                            ✓
-                          </span>
-                          {item}
-                        </li>
-                      ))
-                    }
-                  </ul>
+                  <details class="group flex flex-col">
+                    <summary
+                      class="order-2 mt-5 inline-flex min-h-10 cursor-pointer items-center justify-center self-start bg-gray-200 px-4 py-2 text-sm font-semibold text-primary-950 transition hover:bg-gray-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary-400 focus-visible:ring-offset-2"
+                    >
+                      <span class="group-open:hidden">Show more</span>
+                      <span class="hidden group-open:inline">Show less</span>
+                      <svg
+                        class="ml-2 size-4 shrink-0 group-open:hidden"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        aria-hidden="true"
+                      >
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"
+                        ></path>
+                      </svg>
+                      <svg
+                        class="ml-2 hidden size-4 shrink-0 group-open:inline"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        aria-hidden="true"
+                      >
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m18 15-6-6-6 6"
+                        ></path>
+                      </svg>
+                    </summary>
+                    <ul class="order-1">
+                      {
+                        alumniJobs.slice(5).map((job) => (
+                          <li class="border-b border-slate-200 py-4 last:border-b-0 last:pb-0">
+                            <strong class="block text-lg text-primary-950">{job.title}</strong>
+                            <span class="mt-1 block text-slate-600">{job.employer}</span>
+                          </li>
+                        ))
+                      }
+                    </ul>
+                  </details>
                 </article>
               </div>
             </div>
@@ -598,7 +711,13 @@ const relatedPrograms = [
                   Put learning into practice.
                 </h3>
                 <p class="mt-5 text-lg leading-relaxed text-slate-600">
-                  Learning in the classroom is important but actually applying that knowledge in a hands-on way can make all the difference. At Messiah University, the Experiential Learning Initiative (ELI) allows Messiah to take this hands-on learning to a new level by giving students the opportunity to apply what they have learned to various real world contexts--such as an internship/practica, service learning, off-campus program, holding a student leadership position, or participating in undergraduate research.
+                  Learning in the classroom is important but actually applying that knowledge in a
+                  hands-on way can make all the difference. At Messiah University, the Experiential
+                  Learning Initiative (ELI) allows Messiah to take this hands-on learning to a new
+                  level by giving students the opportunity to apply what they have learned to
+                  various real world contexts--such as an internship/practica, service learning,
+                  off-campus program, holding a student leadership position, or participating in
+                  undergraduate research.
                 </p>
                 <h4 class="mt-8 font-bold text-primary-950">Typical accounting internships</h4>
                 <div class="mt-4 flex flex-wrap gap-2">
@@ -730,11 +849,11 @@ const relatedPrograms = [
                 <p class="mt-6 text-lg leading-relaxed text-slate-600">
                   ACBSP is the premier accrediting body for colleges and universities that emphasize
                   teaching excellence; 900 institutions around the world are accredited by ACBSP.
-                  This accreditation signifies the department’s commitment to a focus on mission
-                  and on continuous quality improvement. For students, parents, prospective
-                  employers and graduate schools, accreditation demonstrates that Messiah has met
-                  rigorous standards in curriculum, strategic planning, leadership, stakeholder
-                  focus and measurement of student learning.
+                  This accreditation signifies the department’s commitment to a focus on mission and
+                  on continuous quality improvement. For students, parents, prospective employers
+                  and graduate schools, accreditation demonstrates that Messiah has met rigorous
+                  standards in curriculum, strategic planning, leadership, stakeholder focus and
+                  measurement of student learning.
                 </p>
               </section>
             </div>
@@ -910,11 +1029,7 @@ const relatedPrograms = [
       pointer-events: none;
       position: absolute;
       z-index: 0;
-      background-image: radial-gradient(
-        circle,
-        rgb(242 189 85 / 0.72) 0 1.6px,
-        transparent 1.9px
-      );
+      background-image: radial-gradient(circle, rgb(242 189 85 / 0.72) 0 1.6px, transparent 1.9px);
       background-position: center;
       background-size: 18px 18px;
     }
@@ -946,11 +1061,7 @@ const relatedPrograms = [
       width: min(46vw, 42rem);
       opacity: 0.18;
       transform: rotate(-3deg);
-      background-image: radial-gradient(
-        circle,
-        rgb(30 58 95 / 0.72) 0 1.6px,
-        transparent 1.9px
-      );
+      background-image: radial-gradient(circle, rgb(30 58 95 / 0.72) 0 1.6px, transparent 1.9px);
       -webkit-mask-image: linear-gradient(to right, transparent, black 16%, black 62%, transparent);
       mask-image: linear-gradient(to right, transparent, black 16%, black 62%, transparent);
     }
