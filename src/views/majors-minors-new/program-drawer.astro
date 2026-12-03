@@ -1,5 +1,11 @@
 ---
 import Icon from "../../components/icon.astro";
+
+interface Props {
+  showSavedPrograms?: boolean;
+}
+
+const { showSavedPrograms = false } = Astro.props;
 ---
 
 <template x-teleport="body">
@@ -95,6 +101,21 @@ import Icon from "../../components/icon.astro";
               x-text="$store.bookmarks.has(openProgram?.entry_id) ? 'Program saved' : 'Save program'"
             ></span>
           </button>
+          {
+            showSavedPrograms && (
+              <template x-if="$store.bookmarks.count > 0">
+                <button
+                  type="button"
+                  @click="closeDetails(); $dispatch('opensavedprograms')"
+                  aria-haspopup="dialog"
+                  class="inline-flex min-h-12 items-center gap-3 border border-slate-300 bg-white px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-primary-900"
+                >
+                  View saved programs
+                  <Icon name="chevron-right" class="size-5" aria-hidden="true" />
+                </button>
+              </template>
+            )
+          }
         </div>
         <div x-show="relatedPrograms.length" class="mt-12 border-t border-slate-200 pt-8">
           <h3 class="font-title text-3xl font-bold text-primary-900 mb-4">Related programs</h3>
