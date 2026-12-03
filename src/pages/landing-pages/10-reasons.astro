@@ -5,73 +5,93 @@ const reasons = [
   {
     number: "01",
     title: "Find your people",
+    href: "#people",
     image: "https://www.messiah.edu/merry/_images/cards/01-find-your-people.jpg",
+    alt: "Four Messiah students laughing together outdoors in autumn",
     height: 422,
-    accent: "bg-[#1682a6]",
+    accent: "bg-holiday-green",
   },
   {
     number: "02",
     title: "A campus that feels like home",
+    href: "#home",
     image: "https://www.messiah.edu/merry/_images/cards/02-a-campus-that-feels-like-home.jpg",
+    alt: "Four Messiah students talking on steps outside a campus building",
     height: 491,
-    accent: "bg-[#d5a643]",
+    accent: "bg-holiday-red",
   },
   {
     number: "03",
-    title: "Grow your faith, make it your own",
+    title: "Grow your faith",
+    href: "#faith",
     image: "https://www.messiah.edu/merry/_images/cards/03-grow-your-faith-make-it-your-own.jpg",
+    alt: "Messiah students leading worship with guitars and microphones",
     height: 500,
-    accent: "bg-[#4ca7bd]",
+    accent: "bg-holiday-orange",
   },
   {
     number: "04",
-    title: "Professors who actually know you",
+    title: "Professors who know you",
+    href: "#professors",
     image: "https://www.messiah.edu/merry/_images/cards/04-professors-who-actually-know-you.jpg",
+    alt: "A professor working with students in a music technology lab",
     height: 500,
-    accent: "bg-[#1682a6]",
+    accent: "bg-holiday-green-light",
   },
   {
     number: "05",
-    title: "Big opportunities, personal experience",
+    title: "Explore programs, discover possibilities",
+    href: "#academics",
     image:
       "https://www.messiah.edu/merry/_images/cards/05-big-opportunities-personal-experience.jpg",
+    alt: "A professor demonstrating an anatomical heart model to students in a lab",
     height: 500,
-    accent: "bg-[#d5a643]",
+    accent: "bg-holiday-green",
   },
   {
     number: "06",
     title: "See the world, make a difference",
+    href: "#world",
     image: "https://www.messiah.edu/merry/_images/cards/06-see-the-world-make-a-difference.jpg",
+    alt: "Six Messiah students taking a selfie in front of the Leaning Tower of Pisa",
     height: 592,
-    accent: "bg-[#4ca7bd]",
+    accent: "bg-holiday-red",
   },
   {
     number: "07",
     title: "Game days hit different",
+    href: "#game-day",
     image: "https://www.messiah.edu/merry/_images/cards/07-game-days-hit-different.jpg",
+    alt: "The Messiah Falcon mascot and students cheering at a football game",
     height: 500,
-    accent: "bg-[#1682a6]",
+    accent: "bg-holiday-orange",
   },
   {
     number: "08",
     title: "Small campus, big possibilities",
+    href: "#campus",
     image: "https://www.messiah.edu/merry/_images/cards/08-small-campus-big-possibilities.jpg",
+    alt: "A professor and student conducting a chemistry experiment in a lab",
     height: 970,
-    accent: "bg-[#d5a643]",
+    accent: "bg-holiday-green-light",
   },
   {
     number: "09",
     title: "Yes, the food is actually good",
+    href: "#food",
     image: "https://www.messiah.edu/merry/_images/cards/09-yes-the-food-is-actually-good.jpg",
+    alt: "Three Messiah students smiling over a meal in a dining hall",
     height: 500,
-    accent: "bg-[#4ca7bd]",
+    accent: "bg-holiday-green",
   },
   {
     number: "10",
-    title: "Your next favorite place",
+    title: "Picture yourself here",
+    href: "#picture",
     image: "https://www.messiah.edu/merry/_images/cards/10-your-next-favorite-place.jpg",
+    alt: "An aerial view of the Messiah University campus green in autumn",
     height: 518,
-    accent: "bg-[#1682a6]",
+    accent: "bg-holiday-red",
   },
 ] as const;
 
@@ -141,7 +161,7 @@ const reasonsJson = JSON.stringify(reasons).replace(/</g, "\\u003c");
         <template x-for="reason in reasons" :key="reason.number">
           <li class="h-full">
             <a
-              href="#"
+              :href="reason.href"
               class="group relative flex h-full w-full flex-col overflow-hidden border border-slate-300 bg-white text-slate-800 transition duration-200 hover:-translate-y-1 hover:border-primary-300 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary-400 focus-visible:ring-offset-2 motion-reduce:transform-none motion-reduce:transition-none"
             >
               <div class="block h-2.5 w-full shrink-0" :class="reason.accent" aria-hidden="true">
@@ -150,7 +170,7 @@ const reasonsJson = JSON.stringify(reasons).replace(/</g, "\\u003c");
               <div class="relative block h-64 w-full shrink-0 overflow-hidden bg-primary-900">
                 <img
                   :src="reason.image"
-                  alt=""
+                  :alt="reason.alt"
                   width="750"
                   :height="reason.height"
                   loading="lazy"
