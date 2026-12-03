@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/base.astro";
 import Icon from "../components/icon.astro";
 import Youtube from "../components/youtube.astro";
 import ProgramDrawer from "../views/majors-minors-new/program-drawer.astro";
+import SavedProgramsDrawer from "../views/majors-minors/saved-programs-drawer.astro";
 ---
 
 <BaseLayout
@@ -198,6 +199,21 @@ import ProgramDrawer from "../views/majors-minors-new/program-drawer.astro";
                                 aria-hidden="true"
                               />
                             </button>
+                            <template x-if="$store.bookmarks.count > 0">
+                              <button
+                                type="button"
+                                x-on:click="$dispatch('opensavedprograms')"
+                                aria-haspopup="dialog"
+                                class="flex min-h-11 items-center gap-2 text-left text-xs font-bold uppercase tracking-wide text-primary-900 hover:text-mango-800 justify-start"
+                              >
+                                View saved programs
+                                <Icon
+                                  name="chevron-right"
+                                  class="size-4 shrink-0"
+                                  aria-hidden="true"
+                                />
+                              </button>
+                            </template>
                           </div>
                         </div>
                       </article>
@@ -259,7 +275,8 @@ import ProgramDrawer from "../views/majors-minors-new/program-drawer.astro";
       </section>
     </main>
 
-    <ProgramDrawer />
+    <ProgramDrawer showSavedPrograms />
+    <SavedProgramsDrawer usePagePrograms />
   </div>
 
   <script is:inline>
