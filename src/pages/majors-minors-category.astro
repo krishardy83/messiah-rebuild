@@ -199,7 +199,9 @@ import SavedProgramsDrawer from "../views/majors-minors/saved-programs-drawer.as
                                 aria-hidden="true"
                               />
                             </button>
-                            <template x-if="$store.bookmarks.count > 0">
+                            <template
+                              x-if="$store.bookmarks.count > 0 && $store.bookmarks.has(program.entry_id)"
+                            >
                               <button
                                 type="button"
                                 x-on:click="$dispatch('opensavedprograms')"
